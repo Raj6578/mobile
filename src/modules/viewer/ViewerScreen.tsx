@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Image, Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, Linking, ScrollView, Text, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { useTheme } from '../../core/theme';
 import { config } from '../../core/config';
