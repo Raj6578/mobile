@@ -14,10 +14,10 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.yourcompany.bioqr"
+      "bundleIdentifier": "manoj-bolt-qr-2.vercel.app/"
     },
     "android": {
-      "package": "com.yourcompany.bioqr",
+      "package": "manoj-bolt-qr-2.vercel.app/",
       "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
