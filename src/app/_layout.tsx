@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Redirect, Stack } from 'expo-router';
+import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { supabase } from '../core/supabase';
 import { useSupabaseSessionLifecycle } from '../core/hooks/useSupabaseSessionLifecycle';
-import { UpdateGate } from '../modules/updates';
 import { Loader } from '../core/ui';
 
 export default function RootLayout() {
   const [session, setSession] = useState<'checking' | 'in' | 'out'>('checking');
+  const router = useRouter();
+  const segments = useSegments() as string[];
 
   useSupabaseSessionLifecycle();
 
@@ -21,6 +22,18 @@ export default function RootLayout() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    if (session === 'checking') return;
+    const onSignIn = segments[0] === 'sign-in';
+    const onStart = segments.length === 0 || segments[0] === 'index';
+
+    if (session === 'out' && !onSignIn) {
+      router.replace('/sign-in');
+    } else if (session === 'in' && (onSignIn || onStart)) {
+      router.replace('/home');
+    }
+  }, [session, segments]);
+
   if (session === 'checking') return <Loader />;
 
   return (
@@ -33,9 +46,8 @@ export default function RootLayout() {
         <Stack.Screen name="show-qr" />
         <Stack.Screen name="scan-qr" />
         <Stack.Screen name="viewer" />
-      <Stack.Screen name="edit-profile" />
+        <Stack.Screen name="edit-profile" />
       </Stack>
-      {session === 'out' && <Redirect href="/sign-in" />}
     </>
   );
 }
